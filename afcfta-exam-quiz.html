@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intra-African Trade & AfCFTA — Exam Simulator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --paper:#F4EEDE;
+  --paper-card:#FBF7EC;
+  --ink:#1E2740;
+  --ink-soft:#5B6280;
+  --gold:#C9972E;
+  --gold-dark:#9C7220;
+  --green:#1C7A4D;
+  --green-light:#E3F0E7;
+  --red:#A8312A;
+  --red-light:#F6E5E2;
+  --line:#D8CBAE;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(30,39,64,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  padding:32px 16px 64px;
+}
+.wrap{max-width:760px;margin:0 auto;}
+h1,h2,h3{font-family:'Zilla Slab',serif;margin:0;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  font-weight:600;
+}
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .35s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center;margin-bottom:28px;}
+.masthead .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;background:var(--paper-card);
+  margin-bottom:14px;
+}
+.masthead .badge svg{width:14px;height:14px;}
+.masthead h1{font-size:30px;line-height:1.15;color:var(--ink);}
+.masthead p{color:var(--ink-soft);font-size:14.5px;margin-top:8px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* ---------- Card ---------- */
+.card{
+  background:var(--paper-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+  position:relative;
+  box-shadow:0 1px 0 rgba(30,39,64,.04), 0 12px 30px -18px rgba(30,39,64,.25);
+}
+.card::before{
+  content:"";
+  position:absolute;inset:6px;
+  border:1px dashed rgba(30,39,64,.13);
+  border-radius:6px;
+  pointer-events:none;
+}
+
+/* ---------- Setup form ---------- */
+.field{margin-bottom:22px;}
+.field label{
+  display:block;font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:10px;font-weight:600;
+}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;}
+.pill{
+  border:1.5px solid var(--line);background:#fff;
+  padding:9px 16px;border-radius:999px;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--ink-soft);
+  transition:all .15s ease;
+}
+.pill:hover{border-color:var(--gold);}
+.pill.active{
+  background:var(--ink);border-color:var(--ink);color:var(--paper-card);
+}
+.pill:focus-visible, button:focus-visible, .opt:focus-visible{
+  outline:3px solid var(--gold); outline-offset:2px;
+}
+.sliderow{display:flex;align-items:center;gap:14px;}
+input[type=range]{
+  flex:1; appearance:none; height:6px; border-radius:4px;
+  background:linear-gradient(to right, var(--gold) 0%, var(--gold) var(--pct,50%), var(--line) var(--pct,50%), var(--line) 100%);
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--gold);cursor:pointer;margin-top:-1px;
+}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);cursor:pointer;
+}
+.sliderval{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;
+  min-width:64px;text-align:right;color:var(--ink);
+}
+.helptext{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+.btn{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:15px;
+  border:none;border-radius:8px;padding:14px 22px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn-primary{
+  background:var(--ink);color:var(--paper-card);width:100%;
+  box-shadow:0 6px 0 var(--gold-dark), 0 6px 18px -8px rgba(0,0,0,.4);
+}
+.btn-primary:hover{box-shadow:0 4px 0 var(--gold-dark), 0 6px 18px -8px rgba(0,0,0,.4); transform:translateY(2px);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.btn-gold{background:var(--gold);color:var(--ink);}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:7px;}
+
+/* ---------- Quiz top bar ---------- */
+.topbar{margin-bottom:18px;}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.modtag{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+  background:var(--ink);color:var(--paper-card);padding:5px 10px;border-radius:5px;
+}
+.entrytag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.timer{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;
+  background:var(--paper-card);border:1.5px solid var(--line);
+  padding:6px 12px;border-radius:7px;display:flex;align-items:center;gap:6px;
+}
+.timer.low{border-color:var(--red);color:var(--red);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+.route{display:flex;gap:5px;flex-wrap:wrap;}
+.port{
+  width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);
+  background:#fff;cursor:pointer;flex:none;transition:all .15s;
+}
+.port.answered{background:var(--gold);border-color:var(--gold-dark);}
+.port.current{box-shadow:0 0 0 3px rgba(201,151,46,.35);border-color:var(--ink);}
+.port.correct{background:var(--green);border-color:var(--green);}
+.port.incorrect{background:var(--red);border-color:var(--red);}
+
+/* ---------- Question card ---------- */
+.qcard{position:relative;}
+.qtext{font-size:19px;line-height:1.5;font-weight:600;margin:6px 0 20px;color:var(--ink);}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  background:#fff;border:1.5px solid var(--line);border-radius:8px;
+  padding:13px 14px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+  font-family:'Inter',sans-serif;transition:all .12s ease;
+}
+.opt:hover{border-color:var(--gold);background:#fffdf6;}
+.opt .letter{
+  flex:none;width:26px;height:26px;border-radius:50%;
+  background:var(--paper);border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;color:var(--ink-soft);
+}
+.opt.selected{border-color:var(--ink);background:#FCF6E8;}
+.opt.selected .letter{background:var(--ink);color:var(--paper-card);border-color:var(--ink);}
+.opt.reveal-correct{border-color:var(--green);background:var(--green-light);}
+.opt.reveal-correct .letter{background:var(--green);color:#fff;border-color:var(--green);}
+.opt.reveal-incorrect{border-color:var(--red);background:var(--red-light);}
+.opt.reveal-incorrect .letter{background:var(--red);color:#fff;border-color:var(--red);}
+.opt:disabled{cursor:default;}
+
+.explainbox{
+  border-left:3px solid var(--gold);background:#FBF4E2;
+  padding:12px 14px;border-radius:0 7px 7px 0;font-size:13.5px;
+  color:var(--ink-soft);margin-top:6px;line-height:1.55;
+}
+.explainbox b{color:var(--ink);}
+
+.stamp{
+  position:absolute;top:-6px;right:6px;
+  width:108px;height:108px;border-radius:50%;
+  border:3px double currentColor;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Zilla Slab',serif;font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.05em;line-height:1.15;
+  transform:rotate(-12deg) scale(1);opacity:.92;
+  pointer-events:none;
+  animation:stampdown .38s cubic-bezier(.2,1.4,.4,1) both;
+}
+.stamp.ok{color:var(--green);}
+.stamp.no{color:var(--red);}
+@keyframes stampdown{
+  0%{opacity:0;transform:rotate(-12deg) scale(2.2);}
+  70%{opacity:1;}
+  100%{opacity:.92;transform:rotate(-12deg) scale(1);}
+}
+
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px;}
+.navgroup{display:flex;gap:10px;}
+.warn{
+  font-size:12.5px;color:var(--red);font-family:'IBM Plex Mono',monospace;
+  text-align:center;margin-top:10px;
+}
+
+/* ---------- Results ---------- */
+.resulthead{text-align:center;margin-bottom:26px;}
+.scoreseal{
+  width:150px;height:150px;border-radius:50%;border:4px double var(--ink);
+  margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--paper-card);
+}
+.scoreseal .pct{font-family:'Zilla Slab',serif;font-weight:700;font-size:38px;line-height:1;}
+.scoreseal .lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:var(--ink-soft);}
+.verdict{font-family:'Zilla Slab',serif;font-weight:700;font-size:22px;margin-bottom:4px;}
+.verdict.pass{color:var(--green);}
+.verdict.fail{color:var(--red);}
+.statgrid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 26px;
+}
+.stat{
+  text-align:center;border:1px solid var(--line);border-radius:8px;padding:12px 6px;background:var(--paper-card);
+}
+.stat .n{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:19px;}
+.stat .l{font-size:10.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+
+.reviewitem{
+  border-left:4px solid var(--line);background:var(--paper-card);
+  border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:12px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.reviewitem.correct{border-left-color:var(--green);}
+.reviewitem.incorrect{border-left-color:var(--red);}
+.reviewitem.skipped{border-left-color:var(--ink-soft);}
+.reviewmeta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase;}
+.reviewq{font-weight:600;margin-bottom:10px;line-height:1.5;}
+.reviewopt{font-size:13.5px;padding:6px 0;display:flex;gap:8px;}
+.reviewopt .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;flex:none;height:fit-content;margin-top:1px;}
+.reviewopt.your.wrong{color:var(--red);}
+.reviewopt.your.wrong .tag{background:var(--red-light);color:var(--red);}
+.reviewopt.right{color:var(--green);font-weight:600;}
+.reviewopt.right .tag{background:var(--green-light);color:var(--green);}
+
+footer.note{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:30px;line-height:1.6;}
+@media (max-width:480px){
+  .statgrid{grid-template-columns:repeat(2,1fr);}
+  .masthead h1{font-size:24px;}
+  .stamp{width:84px;height:84px;font-size:10.5px;top:-2px;right:-2px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1C7A4D" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span class="eyebrow">Intra-Africa Trade Course Manual · v1.0</span>
+    </div>
+    <h1>AfCFTA &amp; Intra-African Trade — Exam Simulator</h1>
+    <p>55 single-best-answer questions drawn from the trainee manual. Set your own time limit, sit it like an exam, then review a full answer key with explanations.</p>
+  </div>
+
+  <!-- ===================== SETUP SCREEN ===================== -->
+  <section id="setup" class="screen active">
+    <div class="card">
+      <div class="field">
+        <label>Number of questions</label>
+        <div class="pillrow" id="countPills">
+          <button class="pill" data-val="15">15</button>
+          <button class="pill" data-val="25">25</button>
+          <button class="pill" data-val="35">35</button>
+          <button class="pill active" data-val="50">50</button>
+          <button class="pill" data-val="55">All (55)</button>
+        </div>
+        <div class="helptext">Questions are drawn at random from the full bank — no question repeats in a session.</div>
+      </div>
+
+      <div class="field">
+        <label>Time limit</label>
+        <div class="sliderow">
+          <input type="range" id="timeSlider" min="5" max="60" step="5" value="30">
+          <div class="sliderval" id="timeVal">30 min</div>
+        </div>
+        <div class="helptext">Choose anywhere from 5 to 60 minutes. The exam auto-submits when time runs out.</div>
+      </div>
+
+      <div class="field">
+        <label>Mode</label>
+        <div class="pillrow" id="modePills">
+          <button class="pill active" data-val="exam">Exam Mode</button>
+          <button class="pill" data-val="practice">Practice Mode</button>
+        </div>
+        <div class="helptext" id="modeHelp">Exam Mode: no feedback until you submit, just like the real thing. Switch to Practice Mode for instant answers and explanations as you go.</div>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn">Start Exam →</button>
+    </div>
+    <footer class="note">Best taken on a focused screen, in one sitting — that's where the learning sticks.</footer>
+  </section>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <div class="topbar-row">
+        <span class="modtag" id="modTag">MODULE</span>
+        <span class="timer" id="timerBox">⏱ 30:00</span>
+      </div>
+      <div class="topbar-row">
+        <span class="entrytag" id="entryTag">Entry 1 / 50</span>
+        <span class="entrytag" id="answeredTag">0 answered</span>
+      </div>
+      <div class="route" id="routeTrack"></div>
+    </div>
+
+    <div class="card qcard" id="qcard">
+      <div class="qtext" id="qtext"></div>
+      <div id="optsBox"></div>
+      <div id="explainSlot"></div>
+    </div>
+
+    <div class="navrow">
+      <div class="navgroup">
+        <button class="btn btn-ghost btn-sm" id="prevBtn">← Previous</button>
+        <button class="btn btn-ghost btn-sm" id="nextBtn">Next →</button>
+      </div>
+      <button class="btn btn-gold btn-sm" id="submitBtn">Submit Exam</button>
+    </div>
+    <div class="warn" id="warnText" style="display:none;"></div>
+  </section>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <section id="results" class="screen">
+    <div class="resulthead">
+      <div class="scoreseal" id="scoreSeal">
+        <div class="pct" id="scorePct">0%</div>
+        <div class="lbl">Score</div>
+      </div>
+      <div class="verdict" id="verdictText">—</div>
+      <div class="helptext" id="verdictSub"></div>
+    </div>
+
+    <div class="statgrid">
+      <div class="stat"><div class="n" id="statCorrect">0</div><div class="l">Correct</div></div>
+      <div class="stat"><div class="n" id="statWrong">0</div><div class="l">Incorrect</div></div>
+      <div class="stat"><div class="n" id="statSkipped">0</div><div class="l">Skipped</div></div>
+      <div class="stat"><div class="n" id="statTime">0:00</div><div class="l">Time used</div></div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:24px;">
+      <button class="btn btn-primary" id="retryBtn">New Random Exam</button>
+      <button class="btn btn-ghost" id="reviewBtn">Jump to Review ↓</button>
+    </div>
+
+    <h3 style="margin-bottom:14px;">Answer key &amp; explanations</h3>
+    <div id="reviewList"></div>
+  </section>
+
+  <footer class="note">Source material: <em>Intra Africa Trade Course Manual</em>, New Version 1.0. Built for self-study — not an official Access Bank assessment.</footer>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANK — 55 single-best-answer questions
+   m = module number, mn = module name
+========================================================= */
+const MODNAMES = {
+  1:"Intro to Intra-African Trade", 2:"AfCFTA in Action", 3:"Financial Facilitation",
+  4:"Overcoming Challenges", 5:"Access Bank's Expansion", 6:"Real Case Scenarios", 7:"The Future & Your Role"
+};
+
+const BANK = [
+{m:1,q:"According to the manual, intra-African trade is best defined as which of the following?",o:["The exchange of goods only between African and non-African countries","The exchange of goods and services, including the movement of capital, labour and ideas, occurring exclusively within Africa","Trade conducted exclusively through the AfCFTA Secretariat","Any economic activity carried out by African-owned companies, regardless of location"],c:1,e:"Module 1.1 defines intra-African trade as encompassing all economic interactions — including capital, labour and ideas — that occur exclusively within Africa."},
+{m:1,q:"The Trans-Saharan trade route is highlighted in the manual primarily for facilitating exchange between which two regions?",o:["East Africa and Southern Africa","North Africa and West Africa","Central Africa and the Horn of Africa","West Africa and Southern Africa"],c:1,e:"Module 1.2 cites the Trans-Saharan route as enabling a highly developed exchange between North and West African regions."},
+{m:1,q:"Per the manual's historical account, the principal economic effect of colonial-era balkanization on Africa was to:",o:["Strengthen existing pre-colonial trade routes","Reorient African economies toward extracting raw materials for external/home industries","Immediately industrialize African economies for export of finished goods","Establish the first generation of Regional Economic Communities"],c:1,e:"Colonial powers prioritised extracting raw materials for home industries, undermining local industry and traditional trade (Module 1.2)."},
+{m:1,q:"Which empire is NOT cited in the manual as part of Africa's pre-colonial trade history?",o:["Ashanti","Oyo","Mali","Bornu"],c:2,e:"The manual names Nubia, Ashanti, Oyo and Bornu (Module 1.2). Mali is not mentioned in the text."},
+{m:1,q:"According to the manual, intra-African trade was valued at approximately how much in 2024?",o:["$52 billion","$120.3 billion","$220.3 billion","$340 billion"],c:2,e:"Module 1.2 states intra-African trade was estimated at $220.3 billion in 2024, a 12.4% increase on the prior year."},
+{m:1,q:"A reduction in exposure to global supply-chain shocks, as seen during COVID-19, is presented in the manual as an example of which benefit of intra-African trade?",o:["Increased bargaining power","Reduced reliance on external markets","Infrastructure development","Poverty reduction and economic growth"],c:1,e:"Module 1.3 lists 'Reduced Reliance on External Markets' as the benefit that builds resilience to global shocks like COVID-19."},
+{m:1,q:"Per the manual, Africa's transition from commodity exporter to producer of finished goods is most directly linked to which benefit of intra-African trade?",o:["Job creation","Increased bargaining power in global trade negotiations","Reduced operational costs for businesses","Networking and collaboration"],c:1,e:"Module 1.3 ties this transition specifically to strengthening Africa's position in global trade negotiations."},
+{m:2,q:"How many African Union countries and Regional Economic Communities (RECs) does the AfCFTA bring together, respectively?",o:["54 countries and 7 RECs","55 countries and 8 RECs","48 countries and 8 RECs","55 countries and 5 RECs"],c:1,e:"Module 2 states the AfCFTA brings together 55 AU countries and eight RECs."},
+{m:2,q:"Under its objectives, the AfCFTA aims to eliminate tariffs on what percentage of goods traded among African nations?",o:["52%","75%","90%","100%"],c:2,e:"Module 2.1 states the AfCFTA aims to eliminate tariffs on 90% of goods."},
+{m:2,q:"The AfCFTA's stated target is to raise intra-African trade's share from its current level of approximately 16% to:",o:["30%","52%","65%","90%"],c:1,e:"Module 2.1: 'moving from the current 16% to a target of 52%.'"},
+{m:2,q:"Which AfCFTA protocol is described in the manual as the 'Engine Room' of the agreement?",o:["Protocol on Trade in Services","Protocol on Trade in Goods","Protocol on Investment","Protocol on Digital Trade"],c:1,e:"Module 2.2 calls the Protocol on Trade in Goods the 'Engine Room' of the AfCFTA."},
+{m:2,q:"A protocol nicknamed the 'Magnet' because it offers national treatment and most-favoured-nation treatment to attract investment is the:",o:["Protocol on Competition Policy","Protocol on Investment","Protocol on Intellectual Property Rights","Protocol on Dispute Settlement"],c:1,e:"Module 2.2 refers to the Protocol on Investment as the 'Magnet,' built around national and MFN treatment provisions."},
+{m:2,q:"Which protocol is referred to as the 'Referee' because it addresses monopolies, cartels and abuse of dominant market position?",o:["Protocol on Competition Policy","Protocol on Trade in Services","Protocol on Dispute Settlement","Protocol on Investment"],c:0,e:"Module 2.2 nicknames the Protocol on Competition Policy the 'Referee.'"},
+{m:2,q:"The forward-looking protocol nicknamed the 'Future,' focused on cross-border data flows and e-commerce, is the:",o:["Protocol on Trade in Services","Protocol on Women and Youth in Trade","Protocol on Digital Trade","Protocol on Intellectual Property Rights"],c:2,e:"Module 2.2 calls the Protocol on Digital Trade the 'Future' of the AfCFTA."},
+{m:2,q:"Which of the following is NOT one of the eight AfCFTA protocols described in the manual?",o:["Protocol on Dispute Settlement","Protocol on Tariff Harmonization","Protocol on Women and Youth in Trade","Protocol on Intellectual Property Rights"],c:1,e:"There is no 'Protocol on Tariff Harmonization' among the eight protocols listed in Module 2.2; tariff elimination instead sits under the Protocol on Trade in Goods."},
+{m:2,q:"The primary purpose of Rules of Origin (RoO) under the AfCFTA is to:",o:["Set the exchange rate applicable to traded goods","Determine a product's 'economic nationality' and prevent trade deflection","Establish minimum wage standards for exporting industries","Regulate the licensing of digital service providers"],c:1,e:"Module 2.2 explains RoO determine economic nationality and prevent trade deflection, where outside goods are re-routed through low-tariff member states."},
+{m:2,q:"A banker verifying that goods financed under an AfCFTA trade transaction genuinely qualify for preferential tariffs would primarily review which document?",o:["A Letter of Credit","A Certificate of Origin","A Bill of Lading only","A political risk insurance policy"],c:1,e:"Module 2.2 states banks must verify documentation such as Certificates of Origin to confirm preferential tariff eligibility."},
+{m:2,q:"SPS measures and TBT standards are described in the manual as potential 'hidden barriers' to trade because they:",o:["Always apply only to digital services","Can be set so stringently that they effectively block imports despite a legitimate safety rationale","Are automatically waived for all AfCFTA State Parties","Apply only to goods that are tariff-free"],c:1,e:"Module 2.2 notes a technical standard, while ostensibly for safety, can be so stringent it effectively blocks imports from other African countries."},
+{m:2,q:"As of August 2025, the manual states AfCFTA ratification stood at:",o:["55 of 55 countries signed; all ratified","54 of 55 countries signed; 48 State Parties ratified and submitted instruments","39 of 55 countries signed; 10 ratified","48 of 55 countries signed; 54 ratified"],c:1,e:"Module 2.3: as of August 2025, 54 of 55 countries had signed, with 48 State Parties having ratified and submitted instruments."},
+{m:2,q:"The Guided Trade Initiative (GTI), launched in October 2022, is best described as:",o:["A permanent replacement for the Protocol on Trade in Goods","A pilot project to test operational and institutional arrangements for commercially meaningful trade under the AfCFTA","A digital-only payment platform run by Afreximbank","A dispute resolution mechanism for non-tariff barriers"],c:1,e:"Module 2.3 describes the GTI as a pilot allowing countries to test arrangements, moving the AfCFTA from 'paper' to 'practice.'"},
+{m:3,q:"Pre-shipment and post-shipment financing, designed to bridge liquidity gaps for importers and exporters, falls under which function of financial institutions in intra-African trade?",o:["Risk mitigation","Trade finance","Capacity building","Information and advisory services"],c:1,e:"Module 3.1 lists pre-/post-shipment financing as a Trade Finance instrument."},
+{m:3,q:"PAPSS was developed by Afreximbank in collaboration with which body?",o:["The World Trade Organization","The African Union","The International Monetary Fund","Access Bank"],c:1,e:"Module 3.2 states PAPSS was developed by Afreximbank in collaboration with the African Union."},
+{m:3,q:"Which of the following is NOT listed in the manual as a historical challenge of correspondent banking for intra-African payments?",o:["High costs from multiple intermediaries","Several-day clearing delays","A mandatory requirement to settle in blockchain tokens","Dependency on conversion to hard currencies such as USD or EUR"],c:2,e:"Module 3.2 lists High Costs, Delays, Complexity and Dependency on Foreign Currencies — not a blockchain settlement requirement."},
+{m:3,q:"In the PAPSS transaction flow described in the manual, what happens immediately after a sender initiates a payment in their local currency?",o:["The recipient's bank credits the recipient directly","PAPSS, through its central bank participants, converts the payment into the recipient country's local currency","The payment is routed through a correspondent bank in Europe","The sender's currency is converted to USD"],c:1,e:"Module 3.2's 'How PAPSS Works' step 2: the sender's bank sends the instruction to PAPSS, which converts it via central bank participants."},
+{m:3,q:"A key benefit of PAPSS is that it reduces foreign exchange risk primarily because:",o:["It guarantees a fixed exchange rate set by the AfCFTA Secretariat","Payments are made and received in local currencies, avoiding third-currency conversion","It eliminates the need for any central bank involvement","It only processes transactions denominated in US dollars"],c:1,e:"Module 3.2 lists 'Reduced Foreign Exchange Risk' because payments are made and received in local currencies."},
+{m:3,q:"Access Bank's digital payment infrastructure that enables seamless, cost-effective cross-border payments across Africa is called:",o:["PAPSS","AccessAfrica","BancABC","Finibanco"],c:1,e:"Module 3.3 names AccessAfrica as Access Bank's platform for cross-border payments."},
+{m:3,q:"A client seeking market insights, regulatory updates and documentation support to navigate AfCFTA complexities would be drawing on Access Bank's role as a:",o:["Trade Information Hub","Risk Mitigation Services provider only","Dispute Settlement panel","Competition Policy regulator"],c:0,e:"Module 3.3 lists 'Trade Information Hub' as the contribution covering market insight and advisory support."},
+{m:4,q:"Which of the following is classified in the manual as a Non-Tariff Barrier (NTB) rather than a tariff?",o:["A 10% import duty on processed foods","Cumbersome customs procedures and excessive documentation requirements","A flat per-unit export tax","An ad valorem tariff on finished garments"],c:1,e:"Module 4.1 lists cumbersome customs procedures under Non-Tariff Barriers, distinct from tariff duties."},
+{m:4,q:"Per the manual, a key reason SMEs struggle to access affordable trade finance is that banks often:",o:["Are legally barred from lending to SMEs under the AfCFTA","Perceive cross-border trade with African partners as high-risk, raising interest rates or collateral requirements","Require SMEs to be publicly listed companies","Only lend in foreign currency to SMEs"],c:1,e:"Module 4.1 cites 'High-Risk Perception' as a barrier under Access to Finance."},
+{m:4,q:"The manual identifies 'single window systems' and digital customs platforms as strategies to address which specific challenge?",o:["Currency volatility","Cumbersome customs procedures","Limited industrial capacity","Information asymmetry"],c:1,e:"Module 4.2 lists streamlining customs procedures via single window systems and digital platforms."},
+{m:4,q:"Special Economic Zones (SEZs) are proposed in the manual as a strategy to:",o:["Harmonize SPS standards across borders","Create industrial hubs with favourable policies that attract investment in manufacturing and value-added processing","Replace the need for Rules of Origin documentation","Settle trade disputes between State Parties"],c:1,e:"Module 4.2 lists SEZs under 'Promoting Industrialization and Value Addition.'"},
+{m:4,q:"Access Bank's use of AccessAfrica to digitize cross-border payment and trade finance processes most directly addresses which pair of challenges?",o:["Limited industrial capacity and SPS standards","Cumbersome customs procedures and payment inefficiencies","Currency convertibility and dispute settlement only","Market access information and IPR enforcement"],c:1,e:"Module 4.3 states digitalization reduces paperwork and accelerates transactions, addressing customs procedures and payment inefficiencies."},
+{m:4,q:"Access Bank's strategy of expanding its footprint through acquisitions and alliances is presented as a way to overcome which two challenges in particular?",o:["Inadequate infrastructure and limited industrial capacity","Currency convertibility and information asymmetry","SPS measures and dispute settlement delays","Quotas and import bans"],c:1,e:"Module 4.3: 'Strategic Partnerships and Network Expansion' helps overcome challenges related to currency convertibility and information asymmetry."},
+{m:5,q:"Which of the following is NOT cited in the manual as a driver of pan-African banking expansion?",o:["Diversification of revenue streams across multiple markets","Rapid adoption of digital technologies and mobile banking","A mandatory AfCFTA requirement that banks expand into at least five member states","Africa's large, growing population and rising middle class"],c:2,e:"Module 5.1 lists Market Opportunities, Diversification, Regional Integration, Digital Transformation, and Support for Intra-African Trade — there is no such mandatory expansion rule."},
+{m:5,q:"Access Bank's expansion into markets such as Kenya, Botswana, Sierra Leone, The Gambia, DRC, Ghana and Rwanda is presented under which strategic pillar?",o:["Elevating African Industrial Prowess","Creation of a Single Market","Strengthening Intra-African Commerce","Risk Management Expertise"],c:1,e:"Module 5.2 lists this market list under 'Creation of a Single Market.'"},
+{m:5,q:"Access Bank's merger with Diamond Bank and its acquisitions of BancABC and Finibanco are cited under which growth pillar?",o:["Championing Regional and Pan-African Cohesion","Strengthening Intra-African Commerce","Elevating African Industrial Prowess","Creation of a Single Market"],c:1,e:"Module 5.2 cites these deals under 'Strengthening Intra-African Commerce.'"},
+{m:5,q:"The African Natural Capital Alliance (ANCA), of which Access Bank is a founding member, is focused on:",o:["Cross-border digital payments","Nature-related risks and opportunities in the financial sector","Harmonizing Rules of Origin","SME trade finance exclusively"],c:1,e:"Module 5.3 describes ANCA as harnessing the financial sector's efforts on nature-related risks and opportunities."},
+{m:5,q:"Access Bank's partnership with MFS Africa is described in the manual as primarily intended to:",o:["Provide political risk insurance","Simplify cross-border transfers for AccessAfrica customers","Train women in digital banking in Ghana","Build Special Economic Zones"],c:1,e:"Module 5.3 states the MFS Africa partnership simplifies transfers for AccessAfrica customers."},
+{m:5,q:"The UNDP, Vodafone Ghana and Access Bank initiative that trained 60 local women in the Upper East Region of Ghana aligns most directly with which AfCFTA protocol?",o:["Protocol on Competition Policy","Protocol on Women and Youth in Trade","Protocol on Dispute Settlement","Protocol on Intellectual Property Rights"],c:1,e:"Module 5.3 explicitly links this initiative to the AfCFTA's Protocol on Women and Youth in Trade."},
+{m:6,q:"In the Zambia–DRC maize case study, the core payment challenge was that:",o:["The Zambian Kwacha and Congolese Franc are not freely convertible, requiring costly conversion via a third currency","DRC does not accept any form of electronic payment","Zambia is not an AfCFTA State Party","PAPSS is unavailable anywhere in Southern Africa"],c:0,e:"Module 6.1 states ZMW and CDF are not freely convertible, requiring conversion through a currency such as USD."},
+{m:6,q:"In the maize case study, which AfCFTA-linked solution would let the DRC buyer pay in CDF and the Zambian cooperative receive ZMW directly, without third-currency conversion?",o:["A documentary collection","PAPSS","A Special Economic Zone","The Protocol on Competition Policy"],c:1,e:"Module 6.1 names PAPSS as eliminating the need for third-currency conversion in this exact scenario."},
+{m:6,q:"In the Ghana textile manufacturer case study, the central Rules of Origin question concerns:",o:["Whether the cotton was grown using organic methods","Whether the finished garments contain enough qualifying African (regional) value addition to earn preferential tariffs in Côte d'Ivoire and Senegal","Whether the manufacturer is registered in Burkina Faso","Whether the garments are priced in US dollars"],c:1,e:"Module 6.2 frames the RoO challenge around verifying the percentage of value added in Ghana to qualify for preferential tariffs."},
+{m:6,q:"For the Ghana textile manufacturer, which banking solution is specifically described as helping structure the supply chain and documentation to meet AfCFTA Rules of Origin?",o:["Rules of Origin advisory expertise from the bank","Political risk insurance","A flat tariff exemption certificate","AccessAfrica mobile wallet alone"],c:0,e:"Module 6.2 lists 'Rules of Origin Expertise' as the banking solution for structuring compliant documentation."},
+{m:6,q:"The Nigerian fintech company expanding mobile payments to Kenya and Egypt would rely most directly on which two AfCFTA protocols?",o:["Protocol on Investment and Protocol on Dispute Settlement","Protocol on Trade in Services and Protocol on Digital Trade","Protocol on Women and Youth in Trade and Protocol on IPR","Protocol on Trade in Goods and Protocol on Competition Policy"],c:1,e:"Module 6.3 ties this case to the Protocol on Trade in Services (licensing) and the Protocol on Digital Trade (data flows and e-commerce)."},
+{m:6,q:"For the Nigerian fintech case, integrating with PAPSS would primarily help the company by:",o:["Replacing the need for any local banking licence","Offering instant, local-currency cross-border payments between Nigeria, Kenya and Egypt, bypassing correspondent banking","Eliminating all currency conversion entirely, even outside Africa","Automatically resolving regulatory licensing requirements"],c:1,e:"Module 6.3 states PAPSS integration offers instant, local-currency payments, bypassing traditional correspondent banking routes."},
+{m:6,q:"Cross-border guarantees issued by a bank to suppliers and on behalf of a manufacturer, as seen in the Ghana textile case, are primarily intended to:",o:["Eliminate the need for Rules of Origin compliance","Reduce counterparty risk between trading parties","Set the exchange rate for the transaction","Replace customs documentation"],c:1,e:"Module 6.2 states such guarantees reduce counterparty risk for suppliers and the manufacturer."},
+{m:7,q:"By 2030, the manual projects Africa's combined business and consumer spending could reach approximately:",o:["$3.4 trillion","$6.7 trillion","$42 billion","$220.3 billion"],c:1,e:"Module 7.1 projects spending of $6.7 trillion by 2030 across a population of 1.7 billion."},
+{m:7,q:"According to the manual, Africa's automotive sector demand is currently met primarily by:",o:["Locally manufactured new vehicles","Imported used vehicles, indicating an opportunity for local manufacturing and assembly","Vehicles assembled exclusively in Special Economic Zones","Electric vehicles imported duty-free under AfCFTA"],c:1,e:"Module 7.1 states current domestic demand is met primarily by imported used vehicles, signalling a manufacturing opportunity."},
+{m:7,q:"Which of the following is one of the four high-potential sectors specifically identified in the manual as poised for rapid acceleration under the AfCFTA?",o:["Tourism and hospitality","Mining and extractives","Pharmaceuticals","Telecommunications equipment manufacturing"],c:2,e:"Module 7.1 names Automotive, Agriculture & Agro-processing, Pharmaceuticals, and Transport & Logistics as the four sectors."},
+{m:7,q:"The manual links growth in the pharmaceuticals sector under AfCFTA most directly to:",o:["The Protocol on Women and Youth in Trade","Africa's over-reliance on imported medicines exposed during the COVID-19 pandemic","The elimination of all SPS measures","The automotive sector's supply chain"],c:1,e:"Module 7.1 states COVID-19 highlighted Africa's over-reliance on imported pharmaceuticals, motivating local manufacturing."},
+{m:7,q:"Per the manual, value addition in agro-processing (e.g., turning cocoa beans into chocolate) matters mainly because it:",o:["Eliminates the need for trade finance","Creates more jobs, increases export value, and enhances food security","Removes the need for SPS compliance","Is unrelated to the AfCFTA's objectives"],c:1,e:"Module 7.1 states moving to processed goods creates more jobs, raises export value, and enhances food security."},
+{m:7,q:"A banking professional advising a client on exploring blockchain for trade finance and AI for risk assessment would be acting primarily within which described role?",o:["Advocacy and Policy Engagement","Innovation and Fintech Integration","Market Intelligence and Business Development","SME Support and Capacity Building"],c:1,e:"Module 7.2 lists blockchain for trade finance and AI for risk assessment under 'Innovation and Fintech Integration.'"},
+{m:7,q:"A banking professional who proactively researches emerging trade corridors and connects businesses with potential partners across Africa is mainly fulfilling which role?",o:["Risk Management Advisory","Market Intelligence and Business Development","Digital Payment Solutions","Trade Finance Expertise"],c:1,e:"Module 7.2 describes this exact activity under 'Market Intelligence and Business Development.'"},
+{m:7,q:"In the AfCFTA legal architecture diagram referenced in the manual, the Protocol on Trade in Goods, Protocol on Trade in Services, and Protocol on Rules and Procedures on the Settlement of Disputes are grouped under:",o:["Phase 3","Phase 1","Phase 2","None of the phases; they predate the AfCFTA agreement"],c:1,e:"The Module 7.2 figure groups these three protocols under Phase 1 of the AfCFTA's legal architecture."},
+{m:7,q:"In that same legal architecture diagram, the Protocol on E-commerce and the Protocol on Women, Youth and SMEs are grouped under:",o:["Phase 1","Phase 2","Phase 3","The Annexes only"],c:2,e:"The Module 7.2 figure places the e-commerce and women/youth/SMEs protocols under Phase 3."},
+{m:3,q:"Which of these is NOT listed among the core functions financial institutions provide for intra-African trade?",o:["Trade finance instruments such as Letters of Credit","Currency printing and central bank reserve management","Risk mitigation through FX hedging and insurance","Capacity building and trade education for businesses"],c:1,e:"Module 3.1 lists Trade Finance, Payment Systems, Risk Mitigation, Information/Advisory, and Capacity Building — not currency printing, which is a central bank function, not a commercial bank service described here."},
+{m:4,q:"'Limited Industrial Capacity and Diversification,' as a challenge in the manual, refers mainly to the fact that many African economies:",o:["Lack any access to electricity","Remain heavily reliant on exporting raw materials, leaving fewer value-added goods to trade","Have too many competing currencies in circulation","Cannot legally export to non-AfCFTA countries"],c:1,e:"Module 4.1 explains this challenge as heavy reliance on raw material exports, limiting the scope of intra-African trade in value-added goods."},
+{m:2,q:"A country imposing a strict but legitimate-sounding product safety standard that, in practice, blocks a neighbouring AfCFTA country's exports illustrates which concept from the manual?",o:["Rules of Origin","SPS/TBT measures acting as a hidden barrier","The Protocol on Dispute Settlement","Trade deflection"],c:1,e:"Module 2.2 describes exactly this scenario as SPS/TBT measures functioning as a 'hidden barrier' to trade."},
+{m:6,q:"Across the three case studies in Module Six, the recurring banking response to currency-related friction in cross-border trade is consistently:",o:["Recommending clients hold only US dollars","Promoting PAPSS or local-currency settlement to bypass correspondent banking","Advising clients to avoid cross-border trade altogether","Requiring clients to relocate to a single AfCFTA hub country"],c:1,e:"In all three case studies (maize, textiles, fintech), PAPSS or local-currency settlement is the solution offered for currency friction."}
+];
+
+/* =========================================================
+   APP LOGIC
+========================================================= */
+let SESSION=null, cur=0, answers=[], remaining=0, timerId=null, confirmPending=false;
+let selectedCount=50, selectedMode='exam';
+const letters=['A','B','C','D'];
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildSession(count, minutes, mode){
+  const pool = shuffle(BANK.slice());
+  const chosen = pool.slice(0, count);
+  const questions = chosen.map(q=>{
+    const order = shuffle([0,1,2,3]);
+    const opts = order.map(i=>q.o[i]);
+    const correct = order.indexOf(q.c);
+    return {m:q.m, q:q.q, o:opts, c:correct, e:q.e};
+  });
+  return {questions, total:questions.length, timeLimitSec:minutes*60, mode};
+}
+
+/* ---------- Setup screen wiring ---------- */
+document.querySelectorAll('#countPills .pill').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    document.querySelectorAll('#countPills .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    selectedCount=parseInt(p.dataset.val,10);
+  });
+});
+document.querySelectorAll('#modePills .pill').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    document.querySelectorAll('#modePills .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    selectedMode=p.dataset.val;
+    document.getElementById('modeHelp').textContent = selectedMode==='exam'
+      ? "Exam Mode: no feedback until you submit, just like the real thing. Switch to Practice Mode for instant answers and explanations as you go."
+      : "Practice Mode: see instantly whether you're right, with the explanation, right after each answer.";
+  });
+});
+const timeSlider=document.getElementById('timeSlider');
+const timeVal=document.getElementById('timeVal');
+function updateSliderUI(){
+  const v=parseInt(timeSlider.value,10);
+  timeVal.textContent=v+' min';
+  const pct=((v-5)/(60-5))*100;
+  timeSlider.style.setProperty('--pct', pct+'%');
+}
+timeSlider.addEventListener('input', updateSliderUI);
+updateSliderUI();
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  launchSession(selectedCount, parseInt(timeSlider.value,10), selectedMode);
+});
+document.getElementById('retryBtn').addEventListener('click', ()=>{
+  launchSession(selectedCount, parseInt(timeSlider.value,10), selectedMode);
+});
+function launchSession(count, minutes, mode){
+  if(timerId) clearInterval(timerId);
+  SESSION = buildSession(count, minutes, mode);
+  answers = new Array(SESSION.total).fill(null);
+  cur=0; confirmPending=false;
+  document.getElementById('warnText').style.display='none';
+  showScreen('quiz');
+  renderQuestion(0);
+  startTimer();
+}
+
+/* ---------- Quiz rendering ---------- */
+function renderQuestion(i){
+  cur=i;
+  const item = SESSION.questions[i];
+  document.getElementById('modTag').textContent = 'MODULE '+item.m+' · '+MODNAMES[item.m];
+  document.getElementById('entryTag').textContent = 'Entry '+(i+1)+' / '+SESSION.total;
+  const answeredCount = answers.filter(a=>a!==null).length;
+  document.getElementById('answeredTag').textContent = answeredCount+' / '+SESSION.total+' answered';
+  document.getElementById('qtext').textContent = item.q;
+
+  document.querySelectorAll('#qcard .stamp').forEach(s=>s.remove());
+
+  const userAns = answers[i];
+  const showFeedback = SESSION.mode==='practice' && userAns!==null;
+
+  const box = document.getElementById('optsBox');
+  box.innerHTML='';
+  item.o.forEach((optText, oi)=>{
+    const btn=document.createElement('button');
+    let cls='opt';
+    if(userAns===oi) cls+=' selected';
+    if(showFeedback){
+      if(oi===item.c) cls+=' reveal-correct';
+      else if(oi===userAns) cls+=' reveal-incorrect';
+    }
+    btn.className=cls;
+    btn.innerHTML = '<span class="letter">'+letters[oi]+'</span><span>'+escapeHtml(optText)+'</span>';
+    btn.addEventListener('click', ()=>selectOption(oi));
+    box.appendChild(btn);
+  });
+
+  const slot=document.getElementById('explainSlot');
+  slot.innerHTML='';
+  if(showFeedback){
+    const correct = userAns===item.c;
+    const stamp=document.createElement('div');
+    stamp.className='stamp '+(correct?'ok':'no');
+    stamp.textContent = correct?'Cleared':'Hold';
+    document.getElementById('qcard').appendChild(stamp);
+    const exp=document.createElement('div');
+    exp.className='explainbox';
+    exp.innerHTML='<b>'+(correct?'Correct — ':'Not quite — ')+'</b>'+escapeHtml(item.e);
+    slot.appendChild(exp);
+  }
+  renderRoute();
+  updateNavButtons();
+}
+
+function selectOption(oi){
+  resetConfirm();
+  answers[cur]=oi;
+  renderQuestion(cur);
+}
+function resetConfirm(){
+  confirmPending=false;
+  document.getElementById('warnText').style.display='none';
+}
+function updateNavButtons(){
+  document.getElementById('prevBtn').disabled = cur===0;
+  document.getElementById('nextBtn').disabled = cur===SESSION.total-1;
+}
+function renderRoute(){
+  const track=document.getElementById('routeTrack');
+  track.innerHTML='';
+  SESSION.questions.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='port'+(answers[i]!==null?' answered':'')+(i===cur?' current':'');
+    d.title='Question '+(i+1);
+    d.addEventListener('click', ()=>{ resetConfirm(); renderQuestion(i); });
+    track.appendChild(d);
+  });
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{ resetConfirm(); if(cur>0) renderQuestion(cur-1); });
+document.getElementById('nextBtn').addEventListener('click', ()=>{ resetConfirm(); if(cur<SESSION.total-1) renderQuestion(cur+1); });
+document.getElementById('submitBtn').addEventListener('click', ()=> submitExam(false));
+
+/* ---------- Timer ---------- */
+function startTimer(){
+  remaining=SESSION.timeLimitSec;
+  updateTimerDisplay();
+  timerId=setInterval(()=>{
+    remaining--;
+    updateTimerDisplay();
+    if(remaining<=0){ clearInterval(timerId); submitExam(true); }
+  },1000);
+}
+function updateTimerDisplay(){
+  const box=document.getElementById('timerBox');
+  box.textContent='⏱ '+formatTime(remaining);
+  box.classList.toggle('low', remaining<=60);
+}
+function formatTime(sec){
+  sec=Math.max(0,sec);
+  const m=Math.floor(sec/60), s=sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+
+/* ---------- Submit & Results ---------- */
+function submitExam(auto){
+  const unanswered = answers.filter(a=>a===null).length;
+  if(!auto && unanswered>0 && !confirmPending){
+    confirmPending=true;
+    const w=document.getElementById('warnText');
+    w.style.display='block';
+    w.textContent = unanswered+' question(s) still unanswered. Click "Submit Exam" again to finish anyway.';
+    return;
+  }
+  if(timerId) clearInterval(timerId);
+  confirmPending=false;
+  showResults();
+}
+
+function showResults(){
+  let correct=0, wrong=0, skipped=0;
+  SESSION.questions.forEach((q,i)=>{
+    if(answers[i]===null) skipped++;
+    else if(answers[i]===q.c) correct++;
+    else wrong++;
+  });
+  const pct = Math.round((correct/SESSION.total)*100);
+  document.getElementById('scorePct').textContent = pct+'%';
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkipped').textContent = skipped;
+  const timeUsed = SESSION.timeLimitSec - Math.max(0,remaining);
+  document.getElementById('statTime').textContent = formatTime(timeUsed);
+
+  const verdictEl=document.getElementById('verdictText');
+  const subEl=document.getElementById('verdictSub');
+  const seal=document.getElementById('scoreSeal');
+  let verdict, cls, sub;
+  if(pct>=70){ verdict='Cleared'; cls='pass'; sub="Strong grasp of the material — you're exam-ready."; }
+  else if(pct>=50){ verdict='Conditional Clearance'; cls='pass'; sub="You're getting there. Review the flagged questions below before sitting the real thing."; }
+  else { verdict='Hold for Review'; cls='fail'; sub='Revisit the manual, especially the topics flagged below, then try again.'; }
+  verdictEl.textContent=verdict;
+  verdictEl.className='verdict '+cls;
+  subEl.textContent=sub;
+  seal.style.borderColor = cls==='pass' ? '#1C7A4D' : '#A8312A';
+  document.getElementById('scorePct').style.color = cls==='pass' ? '#1C7A4D' : '#A8312A';
+
+  const list=document.getElementById('reviewList');
+  list.innerHTML='';
+  SESSION.questions.forEach((q,i)=>{
+    const userIdx=answers[i];
+    const state = userIdx===null ? 'skipped' : (userIdx===q.c?'correct':'incorrect');
+    const div=document.createElement('div');
+    div.className='reviewitem '+state;
+    let html='<div class="reviewmeta">Entry '+(i+1)+' · Module '+q.m+' — '+escapeHtml(MODNAMES[q.m])+'</div>';
+    html+='<div class="reviewq">'+escapeHtml(q.q)+'</div>';
+    q.o.forEach((opt,oi)=>{
+      if(oi===q.c){
+        html+='<div class="reviewopt right"><span class="tag">Correct</span><span>'+escapeHtml(opt)+'</span></div>';
+      } else if(oi===userIdx){
+        html+='<div class="reviewopt your wrong"><span class="tag">Your answer</span><span>'+escapeHtml(opt)+'</span></div>';
+      }
+    });
+    if(userIdx===null){
+      html+='<div class="reviewopt"><span class="tag" style="background:#eee;color:#777;">Skipped</span><span>No answer selected</span></div>';
+    }
+    html+='<div class="explainbox" style="margin-top:10px;"><b>Why: </b>'+escapeHtml(q.e)+'</div>';
+    div.innerHTML=html;
+    list.appendChild(div);
+  });
+
+  showScreen('results');
+}
+
+document.getElementById('reviewBtn').addEventListener('click', ()=>{
+  document.getElementById('reviewList').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
